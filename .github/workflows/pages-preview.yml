@@ -1,4 +1,4 @@
-name: Atualizar preview do Leitor de PDF
+name: Atualizar preview do Leitor de PDF # sincronizado
 
 on:
   push:
