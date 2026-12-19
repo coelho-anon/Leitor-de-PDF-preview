@@ -1,0 +1,42 @@
+name: Atualizar preview do Leitor de PDF
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17,47 * * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-preview
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar branch organizar-codigo do projeto original
+        uses: actions/checkout@v4
+        with:
+          repository: coelho-anon/Leitor-de-PDF
+          ref: organizar-codigo
+          path: site
+          fetch-depth: 1
+
+      - name: Preparar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Enviar arquivos do site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Publicar preview
+        id: deployment
+        uses: actions/deploy-pages@v4
